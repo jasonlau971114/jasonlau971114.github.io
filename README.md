@@ -54,3 +54,5 @@ Alternatively, use a normal repository (for example `portfolio`) and the site wi
 ## Notes
 
 Project placeholders intentionally link to a sample GitHub profile until you replace them. External hyperlinks won't show your real code until you supply your real project URLs. The resume page is a **template**; do not represent the example career history as your own.
+
+
