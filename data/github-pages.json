@@ -1,0 +1,12 @@
+{
+  "origin": "https://jasonlau971114.github.io",
+  "legacyAnchors": {
+    "projects": "projects",
+    "projects/enerpilot-pms": "enerpilot",
+    "hardware": "hardware",
+    "embedded": "embedded",
+    "automation": "automation",
+    "software": "software",
+    "about": "about"
+  }
+}

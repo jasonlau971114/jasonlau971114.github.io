@@ -1,0 +1,27 @@
+{
+  "name": "embedded-engineer-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/build-images.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/build-images.mjs",
+    "build": "next build",
+    "postbuild": "node scripts/build-legacy-links.mjs",
+    "start": "node scripts/preview-pages.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "next": "^15.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "sharp": "0.35.6",
+    "typescript": "^5.7.0"
+  }
+}

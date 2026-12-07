@@ -1,58 +1,122 @@
-# Senior Software Engineer Portfolio — GitHub Pages
+# Jason Lau Engineering Portfolio
 
-A responsive dark-theme portfolio written in plain HTML, CSS, and JavaScript. No framework, npm install, or build step required.
+A single-page Next.js portfolio covering PCB design, embedded firmware, connectivity, industrial monitoring, and full-stack software.
 
-## Files
+## Technologies
 
-- `index.html` — main website structure and sections
-- `style.css` — layout, responsive styles, colors, animation preferences
-- `script.js` — **edit this first**: name, profile, skills, project cards, experience, links
-- `resume.html` — editable printable resume template, linked from the homepage
-- `favicon.svg` — simple site icon
+- Next.js App Router, React, and TypeScript
+- CSS for responsive layouts and motion, with Canvas and SVG for the background and robot effects
+- Sharp for build-time WebP image generation
+- Lucide icons and locally hosted typefaces
 
-## Preview locally
+## Portfolio sections
 
-Double-click `index.html` to open in a browser, or use the VS Code Live Server extension. For a local web server using Python:
+- `/#top` — Home
+- `/#approach` — Engineering approach
+- `/#projects` — Selected work
+- `/#hardware` — Hardware engineering
+- `/#embedded` — Embedded systems
+- `/#automation` — Industrial automation
+- `/#software` — Software engineering
+- `/#enerpilot` — EnerPilot PMS reconstructed case study
+- `/#about` — About
+- `/#contact` — Contact
+
+## Requirements
+
+- Node.js 22 LTS or a newer supported LTS release
+- npm
+
+## Installation
 
 ```bash
-python -m http.server 8000
+npm ci
 ```
 
-Then visit http://localhost:8000.
+## Local development
 
-## Customize before publishing
+```bash
+npm run dev
+```
 
-1. Open `script.js` and edit the `portfolio` object near the top. **All names, claims, job history, metrics, and projects are fictional placeholders.** Only list skills and work you really have.
-2. Replace the site title/description and initial HTML placeholders in `index.html` if you want meaningful content before JavaScript loads.
-3. Edit `resume.html` with your actual work history and contact information. Open it in a browser and use **Print / Save as PDF** to export a PDF if needed. The homepage's resume buttons intentionally link to this working resume page.
-4. Optionally change colors in `style.css` under `:root` and edit `favicon.svg`.
-5. Replace `you@example.com`, `yourusername`, the example company names, and project descriptions. Project cards have optional `demo` URLs and `github` URLs.
-6. Do not publish private phone numbers or other sensitive information that you don't want publicly accessible.
+Open http://localhost:3000.
 
-## Publish with GitHub Pages
+## Customize
 
-1. Sign into GitHub and create a **public** repository named `YOUR_GITHUB_USERNAME.github.io`.
-2. Upload all five files **at the repository root**, including `index.html`, and commit them to the `main` branch.
-3. Open **Settings → Pages → Build and deployment**.
-4. Select **Deploy from a branch**, then branch `main`, folder `/(root)`, and save.
-5. Open `https://YOUR_GITHUB_USERNAME.github.io/` after GitHub completes publishing. Updates are deployed automatically after new commits.
+- Profile, links, navigation, and technical skills live in `data/site.ts`.
+- Project copy and image assignments live in `data/engineering-projects.ts`.
+- The workflow and reconstructions use concept illustrations. Keep captions accurate when changing these assets.
+- `npm run dev` and `npm run build` prepare responsive WebP variants in `public/images/optimized/` from the source PNGs. Keep the source images in `public/images/portfolio/` or `public/images/projects/` and use their `/images/...` paths in the components.
+- DM Mono, DM Sans, and Manrope are bundled from `public/fonts/`, which also contains their licenses.
 
-Alternatively, use a normal repository (for example `portfolio`) and the site will usually be at `https://YOUR_GITHUB_USERNAME.github.io/portfolio/`. All asset paths in this project are relative and work for both options.
+## Project structure
 
-## Key features
+| Path | Purpose |
+| --- | --- |
+| `app/` | Portfolio page, global styles, favicon, and search metadata |
+| `components/` | Navigation, project dialogs, workflow sections, and visual effects |
+| `data/` | Profile, project copy, skills, and image widths |
+| `scripts/` | Responsive WebP generation, legacy link export, and local Pages preview |
+| `public/images/portfolio/` | Original hero and portfolio artwork |
+| `public/images/projects/` | Original project illustrations |
+| `public/fonts/` | Self-hosted fonts and their licenses |
+| `next.config.ts` | Static export and the responsive image loader |
+| `.github/workflows/deploy.yml` | Builds and deploys the GitHub Pages artifact |
 
-- Accessible mobile navigation with keyboard support
-- Responsive layouts for phones and desktops
-- Project filtering (All / Backend / Full stack / AI)
-- JavaScript data configuration without touching the HTML for most edits
-- Copy-email button (uses clipboard API in secure contexts with a manual-copy fallback)
-- Email contact (`mailto:`), GitHub and LinkedIn links
-- Resume page with print-to-PDF support
-- No third-party fonts, trackers, frameworks, or external assets
-- Reduced-motion preference support
+## Production build
 
-## Notes
+Build and preview the same static files GitHub Pages will serve:
 
-Project placeholders intentionally link to a sample GitHub profile until you replace them. External hyperlinks won't show your real code until you supply your real project URLs. The resume page is a **template**; do not represent the example career history as your own.
+```bash
+npm run build
+npm run start
+```
 
+Open `http://127.0.0.1:4173/`. The build produces `out/`, including static landing pages that send old URLs to their corresponding homepage sections. `npm run dev` still serves the site at `http://localhost:3000/`.
 
+## GitHub Pages deployment
+
+1. Open **Settings → Pages** in `jasonlau971114/jasonlau971114.github.io`.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**. Leave **Custom domain** blank and enable **Enforce HTTPS** if available.
+3. Push the workflow and source changes to `main`, or run **Deploy portfolio to GitHub Pages** manually from the **Actions** tab after the workflow has been committed.
+4. Open the URL reported by the deployment job. The expected URL is [jasonlau971114.github.io](https://jasonlau971114.github.io/).
+
+The workflow installs the locked dependencies, generates the WebP assets, and uploads `out/`. The canonical URL, Open Graph preview, and sitemap are configured in `data/github-pages.json`. Contact links open the visitor’s email client or social app.
+
+### Migrate the existing root repository
+
+Commit these source changes locally. In a fresh clone of the root repository, push a backup branch from its current `main`. Then import the local portfolio commit’s tracked files on a migration branch. This replaces the contents through a normal commit descended from the root repository’s `main`.
+
+```powershell
+Set-Location 'D:\embedded-engineer-portfolio'
+git add -A
+git diff --cached --stat
+git commit -m "Configure portfolio for GitHub Pages root"
+if ($LASTEXITCODE -ne 0) { throw "Local portfolio commit failed" }
+$portfolioCommit = git rev-parse HEAD
+
+Set-Location 'D:\'
+if (Test-Path -LiteralPath 'D:\jason-pages-migration') { throw "Choose a new clone directory" }
+git clone https://github.com/jasonlau971114/jasonlau971114.github.io.git 'jason-pages-migration'
+if ($LASTEXITCODE -ne 0) { throw "Could not clone the existing root repository" }
+Set-Location 'D:\jason-pages-migration'
+git switch main
+if ($LASTEXITCODE -ne 0) { throw "The destination needs a main branch before migration" }
+$backup = 'backup-before-portfolio-' + (Get-Date -Format yyyyMMdd-HHmmss)
+git push origin "HEAD:refs/heads/$backup"
+if ($LASTEXITCODE -ne 0) { throw "Backup push failed" }
+git switch -c migrate-root-portfolio
+if ($LASTEXITCODE -ne 0 -or (git status --porcelain)) { throw "Expected a new, clean migration branch" }
+git fetch 'D:/embedded-engineer-portfolio' $portfolioCommit
+if ($LASTEXITCODE -ne 0) { throw "Could not fetch the local portfolio commit" }
+git read-tree --reset -u FETCH_HEAD
+if ($LASTEXITCODE -ne 0) { throw "Could not import the portfolio files" }
+git diff --cached --stat
+git commit -m "Replace root site with engineering portfolio"
+if ($LASTEXITCODE -ne 0) { throw "Migration commit failed" }
+git push -u origin migrate-root-portfolio
+```
+
+Use an unused clone directory and run the import only in that clean clone. Record the current Pages publishing source before changing it. Review a pull request from `migrate-root-portfolio` to `main`, set the Pages source to **GitHub Actions**, and merge when ready. Keep the backup branch available for rollback.
+
+[GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
